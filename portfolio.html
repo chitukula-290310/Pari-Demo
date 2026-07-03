@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="eng">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — Scriptwriter & Content Writer</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0a0a0a;
+    --paper: #f5f0e8;
+    --paper2: #ede8dc;
+    --red: #c0392b;
+    --red-dim: #8b1a12;
+    --gold: #b8922a;
+    --muted: #6b6560;
+    --line: rgba(10,10,10,0.12);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  ::selection { background: var(--red); color: var(--paper); }
+
+  /* NOISE TEXTURE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.5;
+  }
+
+  /* NAVIGATION */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.12em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--red); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+  }
+
+  .hero-left {
+    padding: 80px 48px 80px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-right: 1px solid var(--line);
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.2s;
+  }
+
+  .hero-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(64px, 8vw, 110px);
+    line-height: 0.92;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+    opacity: 0;
+    animation: fadeUp 0.9s ease forwards 0.4s;
+  }
+
+  .hero-name em {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--red);
+  }
+
+  .hero-subtitle {
+    margin-top: 32px;
+    font-size: 17px;
+    font-weight: 300;
+    color: var(--muted);
+    max-width: 380px;
+    line-height: 1.8;
+    opacity: 0;
+    animation: fadeUp 0.9s ease forwards 0.6s;
+  }
+
+  .hero-cta {
+    margin-top: 48px;
+    display: flex;
+    gap: 16px;
+    opacity: 0;
+    animation: fadeUp 0.9s ease forwards 0.8s;
+  }
+
+  .btn-primary {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 14px 32px;
+    background: var(--ink);
+    color: var(--paper);
+    text-decoration: none;
+    border: 1px solid var(--ink);
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .btn-primary:hover { background: var(--red); border-color: var(--red); }
+
+  .btn-secondary {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 14px 32px;
+    background: transparent;
+    color: var(--ink);
+    text-decoration: none;
+    border: 1px solid var(--ink);
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .btn-secondary:hover { background: var(--paper2); }
+
+  .hero-right {
+    padding: 80px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0;
+  }
+
+  .hero-stat-row {
+    padding: 28px 0;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    opacity: 0;
+    animation: fadeUp 0.9s ease forwards;
+  }
+
+  .hero-stat-row:nth-child(1) { animation-delay: 0.5s; }
+  .hero-stat-row:nth-child(2) { animation-delay: 0.65s; }
+  .hero-stat-row:nth-child(3) { animation-delay: 0.8s; }
+  .hero-stat-row:nth-child(4) { animation-delay: 0.95s; }
+  .hero-stat-row:last-child { border-bottom: 1px solid var(--line); }
+
+  .stat-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: var(--ink);
+    letter-spacing: 0.02em;
+  }
+
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* MARQUEE */
+  .marquee-wrap {
+    background: var(--ink);
+    padding: 16px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .marquee-track {
+    display: inline-block;
+    animation: marquee 18s linear infinite;
+  }
+
+  .marquee-track span {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 0.15em;
+    color: var(--paper);
+    margin: 0 32px;
+  }
+
+  .marquee-track span.accent { color: var(--red); }
+
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ABOUT */
+  .about {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    padding: 120px 48px;
+    gap: 80px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--red);
+    padding-top: 6px;
+  }
+
+  .about-text h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 4vw, 52px);
+    font-weight: 300;
+    line-height: 1.2;
+    margin-bottom: 32px;
+  }
+
+  .about-text h2 em { font-style: italic; color: var(--red); }
+
+  .about-text p {
+    font-size: 17px;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.9;
+    margin-bottom: 20px;
+    max-width: 600px;
+  }
+
+  .about-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 32px;
+  }
+
+  .about-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    padding: 7px 16px;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    text-transform: uppercase;
+    background: var(--paper2);
+  }
+
+  /* WORK / SCRIPTS */
+  .work {
+    padding: 120px 48px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .work-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 64px;
+  }
+
+  .work-header h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 6vw, 80px);
+    letter-spacing: 0.03em;
+    line-height: 1;
+  }
+
+  .script-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: var(--line);
+  }
+
+  .script-item {
+    background: var(--paper);
+    padding: 48px;
+    cursor: pointer;
+    transition: background 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .script-item::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 2px;
+    background: var(--red);
+    transition: width 0.3s ease;
+  }
+
+  .script-item:hover { background: var(--paper2); }
+  .script-item:hover::after { width: 100%; }
+
+  .script-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--red);
+    letter-spacing: 0.1em;
+    margin-bottom: 20px;
+  }
+
+  .script-item h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+
+  .script-item p {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 28px;
+  }
+
+  .script-preview {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--ink);
+    border-left: 2px solid var(--red);
+    padding-left: 16px;
+    line-height: 1.7;
+    margin-bottom: 28px;
+  }
+
+  .script-meta-row {
+    display: flex;
+    gap: 20px;
+  }
+
+  .script-chip {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    background: var(--paper2);
+    color: var(--muted);
+    border: 1px solid var(--line);
+  }
+
+  /* SKILLS */
+  .skills {
+    padding: 120px 48px;
+    border-bottom: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 80px;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: var(--line);
+    align-content: start;
+  }
+
+  .skill-cell {
+    background: var(--paper);
+    padding: 28px 24px;
+    transition: background 0.2s;
+  }
+
+  .skill-cell:hover { background: var(--paper2); }
+
+  .skill-cell h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 400;
+    margin-bottom: 8px;
+  }
+
+  .skill-cell p {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    line-height: 1.6;
+  }
+
+  .skill-bar-wrap { margin-top: 10px; }
+  .skill-bar-bg { height: 2px; background: var(--line); }
+  .skill-bar-fill { height: 2px; background: var(--red); transition: width 1.2s ease; }
+
+  /* CONTACT */
+  .contact {
+    padding: 120px 48px;
+    text-align: center;
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .contact h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(56px, 8vw, 120px);
+    letter-spacing: 0.03em;
+    line-height: 0.9;
+    margin-bottom: 16px;
+  }
+
+  .contact h2 em {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--red);
+  }
+
+  .contact p {
+    font-size: 17px;
+    font-weight: 300;
+    color: rgba(245,240,232,0.6);
+    margin-bottom: 48px;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .contact-link {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 14px 36px;
+    color: var(--paper);
+    text-decoration: none;
+    border: 1px solid rgba(245,240,232,0.3);
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .contact-link:hover { border-color: var(--red); background: var(--red); }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    border-top: 1px solid rgba(245,240,232,0.1);
+    padding: 28px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer span {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: rgba(245,240,232,0.3);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 60px 24px 40px; }
+    .hero-right { padding: 40px 24px 60px; border-top: 1px solid var(--line); }
+    .about, .skills { grid-template-columns: 1fr; padding: 60px 24px; gap: 40px; }
+    .work { padding: 60px 24px; }
+    .script-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .contact { padding: 80px 24px; }
+    footer { padding: 24px; flex-direction: column; gap: 8px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">Portfolio</a>
+  <ul class="nav-links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#tfi">Teach For India</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Scriptwriter &amp; Content Writer</p>
+    <h1 class="hero-name">Words<br>that <em>stop</em><br>scrolling.</h1>
+    <p class="hero-subtitle">I write short-form scripts and content for creators who want their audience to feel something — not just watch something.</p>
+    <div class="hero-cta">
+      <a href="#work" class="btn-primary">View my work</a>
+      <a href="#contact" class="btn-secondary">Get in touch</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-stat-row">
+      <span class="stat-label">Niche</span>
+      <span class="stat-number" style="font-size:28px;font-family:'Cormorant Garamond',serif;font-weight:300;">Motivation · AI · Student Life</span>
+    </div>
+    <div class="hero-stat-row">
+      <span class="stat-label">Format</span>
+      <span class="stat-number" style="font-size:28px;font-family:'Cormorant Garamond',serif;font-weight:300;">Short-form Reels · YouTube</span>
+    </div>
+    <div class="hero-stat-row">
+      <span class="stat-label">Turnaround</span>
+      <span class="stat-number">24h</span>
+    </div>
+    <div class="hero-stat-row">
+      <span class="stat-label">Scripts written</span>
+      <span class="stat-number">2+</span>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span>Scriptwriting</span><span class="accent">✦</span>
+    <span>Teach For India</span><span class="accent">✦</span>
+    <span>Eloquent Communication</span><span class="accent">✦</span>
+    <span>C Language</span><span class="accent">✦</span>
+    <span>Competitive Debate</span><span class="accent">✦</span>
+    <span>Quick Writer</span><span class="accent">✦</span>
+    <span>PowerPoint</span><span class="accent">✦</span>
+    <span>Storytelling</span><span class="accent">✦</span>
+    <span>Scriptwriting</span><span class="accent">✦</span>
+    <span>Teach For India</span><span class="accent">✦</span>
+    <span>Eloquent Communication</span><span class="accent">✦</span>
+    <span>C Language</span><span class="accent">✦</span>
+    <span>Competitive Debate</span><span class="accent">✦</span>
+    <span>Quick Writer</span><span class="accent">✦</span>
+    <span>PowerPoint</span><span class="accent"></span>
+    <span>Storytelling</span><span class="accent">✦</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-label">About</div>
+  <div class="about-text reveal">
+    <h2>Sagacious.<br>Tenacious.<br><em>Relentlessly</em><br>eloquent.</h2>
+    <p>I am a 16-year-old from Hyderabad, and I have never once believed that age is a ceiling. I wake up at 3 AM every morning — not because someone told me to, but because that quiet, unheld hour is mine. It is where I think my clearest thoughts, ask my sharpest questions, and write my most honest words.</p>
+    <p>I am a competitive debater by instinct — pugnacious, precise, and wired to never lose an argument I care about. In every debate I have stood in, I have not just made points. I have turned rooms. That same instinct lives in every sentence I write: the belief that words, when chosen carefully, can shift the way a person thinks.</p>
+    <p>When I am not writing or debating, I am in my garden. There is something about putting your hands into soil — watching something fragile become something rooted — that keeps me grateful. Gardening is where I release tension, slow down, and remember that growth is never loud. It is patient. It is daily. It is quiet.</p>
+    <p>I believe in education as the one force powerful enough to change what seems unchangeable. I am not looking for a comfortable seat at a table. I want to build a better one — for every student who was told their circumstances were their limit.</p>
+    <div class="about-tags">
+      <span class="about-tag">Competitive Debate</span>
+      <span class="about-tag">AI &amp; Ethics Research</span>
+      <span class="about-tag">C Language</span>
+      <span class="about-tag">Python</span>
+      <span class="about-tag">PowerPoint</span>
+      <span class="about-tag">Gardening</span>
+      <span class="about-tag">Storytelling</span>
+      <span class="about-tag">Hyderabad</span>
+      <span class="about-tag">3 AM Club</span>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section class="work" id="work">
+  <div class="work-header reveal">
+    <h2>Selected<br>Scripts</h2>
+    <span class="section-label">2025</span>
+  </div>
+  <div class="script-grid">
+    <div class="script-item reveal">
+      <div class="script-num">01 / Short-form reel · ~60 sec</div>
+      <h3>Discipline over motivation</h3>
+      <p>A punchy motivational script built around the contrast between fleeting motivation and daily discipline. Written for self-improvement creators.</p>
+      <div class="script-preview">"Motivation is a feeling. Discipline is a decision. And feelings lie to you every single morning."</div>
+      <div class="script-meta-row">
+        <span class="script-chip">Motivation</span>
+        <span class="script-chip">130 words</span>
+        <span class="script-chip">Reel / Shorts</span>
+      </div>
+    </div>
+    <div class="script-item reveal">
+      <div class="script-num">02 / Short-form reel · ~65 sec</div>
+      <h3>AI is not your competition</h3>
+      <p>A bold reframe of the AI panic narrative — targeted at students and young creators. Written for tech and future-focused channels.</p>
+      <div class="script-preview">"Your generation didn't inherit a broken world. You inherited a blank canvas — and the most sophisticated brush in human history."</div>
+      <div class="script-meta-row">
+        <span class="script-chip">Tech / AI</span>
+        <span class="script-chip">140 words</span>
+        <span class="script-chip">Reel / YouTube</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills" id="skills">
+  <div>
+    <div class="section-label">Skills</div>
+    <br>
+    <p style="font-size:15px;font-weight:300;color:var(--muted);line-height:1.9;max-width:220px;">What I bring to every piece of work.</p>
+  </div>
+  <div class="skills-grid reveal">
+    <div class="skill-cell">
+      <h4>Hook writing</h4>
+      <p>First-line obsessed. Every script earns its reader before it asks for their time.</p>
+      <div class="skill-bar-wrap"><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:90%"></div></div></div>
+    </div>
+    <div class="skill-cell">
+      <h4>Eloquent communication</h4>
+      <p>Debate-trained. I speak and write with precision, warmth, and the confidence to hold a room.</p>
+      <div class="skill-bar-wrap"><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:93%"></div></div></div>
+    </div>
+    <div class="skill-cell">
+      <h4>Quick writing</h4>
+      <p>I draft fast and draft well. Under pressure, the quality does not drop — it sharpens.</p>
+      <div class="skill-bar-wrap"><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:91%"></div></div></div>
+    </div>
+    <div class="skill-cell">
+      <h4>PowerPoint &amp; presentations</h4>
+      <p>Proficient in building decks that are clean, compelling, and built to persuade.</p>
+      <div class="skill-bar-wrap"><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:88%"></div></div></div>
+    </div>
+    <div class="skill-cell">
+      <h4>C &amp; Python</h4>
+      <p>Self-taught in C and Python. I think logically — which makes my writing structured and tight.</p>
+      <div class="skill-bar-wrap"><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:78%"></div></div></div>
+    </div>
+    <div class="skill-cell">
+      <h4>Research &amp; structure</h4>
+      <p>Deep-dive before a single word. Hook · conflict · turn · close. Every time.</p>
+      <div class="skill-bar-wrap"><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:89%"></div></div></div>
+    </div>
+    <div class="skill-cell">
+      <h4>Voice matching</h4>
+      <p>I write in your tone, not mine. The script should sound like you on your best day.</p>
+      <div class="skill-bar-wrap"><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:85%"></div></div></div>
+    </div>
+    <div class="skill-cell">
+      <h4>24h turnaround</h4>
+      <p>Reliable, fast, and consistent. Discipline is not just a topic I write about.</p>
+      <div class="skill-bar-wrap"><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:95%"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TEACH FOR INDIA -->
+<section style="padding:120px 48px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr 2fr;gap:80px;" id="tfi">
+  <div class="section-label">Teach For India</div>
+  <div class="reveal">
+    <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(36px,4vw,52px);font-weight:300;line-height:1.2;margin-bottom:32px;">Education is not<br>a privilege.<br><em>It is a right.</em></h2>
+    <p style="font-size:17px;font-weight:300;color:var(--muted);line-height:1.9;margin-bottom:20px;max-width:600px;">I am applying to Teach For India because I believe that the most urgent work in this country is not in boardrooms or on balance sheets. It is in classrooms — in the spaces where a child's sense of what is possible is either expanded or quietly shrunk.</p>
+    <p style="font-size:17px;font-weight:300;color:var(--muted);line-height:1.9;margin-bottom:20px;max-width:600px;">I bring to this fellowship a mind trained in debate — to listen deeply, argue clearly, and never surrender a position without reason. I bring a writer's instinct for finding the sentence that lands. I bring the discipline of someone who has chosen, every single morning for years, to show up before the rest of the world wakes up.</p>
+    <p style="font-size:17px;font-weight:300;color:var(--muted);line-height:1.9;margin-bottom:36px;max-width:600px;">But most of all, I bring conviction. I was given access to resources, mentors, and mornings that many students in India will never see. That is not something I take lightly. It is something I intend to give back — one classroom, one student, one opening line at a time.</p>
+    <div style="background:var(--paper2);border-left:3px solid var(--red);padding:20px 24px;max-width:560px;border-radius:0;">
+      <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;color:var(--ink);line-height:1.8;margin:0;">"The world needs people who are both capable and committed. I am building both — every day, from 3 AM."</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <h2>Let's<br>build<br><em>something.</em></h2>
+  <p>Open to Teach For India, scriptwriting projects, content retainers, and creative collaborations. Based in Hyderabad — available remotely worldwide.</p>
+  <div class="contact-links">
+    <a href="mailto:chitukula384@gmail.com" class="contact-link">chitukula384@gmail.com</a>
+    <a href="https://github.com/chitukula384" target="_blank" class="contact-link">GitHub</a>
+    <a href="tel:+916303665816" class="contact-link">+91 63036 65816</a>
+  </div>
+</section>
+
+<footer>
+  <span>Portfolio — Scriptwriter &amp; Content Writer · Hyderabad, India</span>
+  <span>Available for remote work · 2025</span>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
